@@ -10,6 +10,9 @@
 - [ ] Send one real whitelist request end to end
 - [ ] Link the site from mulek.cc (the Quackshire write-up's intro, and maybe the Featherlands one)
 
+## Upkeep
+- [ ] Drop the `unifont` 0.7.4 pin in `package.json` `resolutions` once the Dokploy build gets Node 22.19 or newer (Nixpacks gives 22.11; unifont 0.7.5 pulls in undici 8, which refuses older Node)
+
 ## Next
 - [ ] Link the Featherlands BlueMap live map once it is publicly reachable (wanted, not just maybe)
 - [ ] Live server status on each card: online or offline, player count, from a server-list ping
