@@ -1,0 +1,26 @@
+{
+  "name": "mc.mulek.cc",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Website for the mulek.cc Minecraft servers: how to join, and what to expect.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.0",
+    "@tailwindcss/vite": "^4.1.13",
+    "nodemailer": "^7.0.9",
+    "tailwindcss": "^4.1.13"
+  },
+  "devDependencies": {
+    "@fontsource-variable/lexend": "^5.3.0",
+    "@fontsource-variable/pixelify-sans": "^5.2.0",
+    "astro": "^5.15.6"
+  },
+  "license": "MIT"
+}

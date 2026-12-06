@@ -1,0 +1,112 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import { servers } from "@/config/servers.js";
+
+const HCAPTCHA_SITE_KEY = import.meta.env.PUBLIC_HCAPTCHA_SITE_KEY;
+---
+<Layout title="Whitelist request" description="Request a spot on the mulek.cc Minecraft servers.">
+  <div class="page max-w-2xl">
+    <h1 class="mb-4 text-4xl sm:text-5xl">Whitelist request</h1>
+    <p class="mb-8 text-lg text-muted">
+      Both servers are whitelisted, so we know who's playing. Send your Minecraft username and we'll email you once you're added,
+      usually within a day or two.
+    </p>
+
+    <form id="whitelist-form" class="block-panel flex flex-col gap-5 p-5 sm:p-7" novalidate>
+      <div class="flex flex-col gap-1">
+        <label for="username" class="font-pixel text-lg">Minecraft username</label>
+        <input id="username" name="username" class="field font-pixel text-lg" required minlength="3" maxlength="16"
+          pattern="[A-Za-z0-9_]{3,16}" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <p class="text-sm text-muted">Exactly as it shows in the Minecraft Launcher. Java Edition only.</p>
+      </div>
+
+      <fieldset class="flex flex-col gap-2">
+        <legend class="mb-1 font-pixel text-lg">Which server?</legend>
+        {servers.map((s, i) => (
+          <label class="flex items-center gap-2">
+            <input type="radio" name="server" value={s.slug} checked={i === 0} class="size-4 accent-grass" />
+            <span>{s.name} <span class="text-muted">({s.mode.toLowerCase()})</span></span>
+          </label>
+        ))}
+        <label class="flex items-center gap-2">
+          <input type="radio" name="server" value="both" class="size-4 accent-grass" />
+          <span>Both</span>
+        </label>
+      </fieldset>
+
+      <div class="flex flex-col gap-1">
+        <label for="email" class="font-pixel text-lg">Email</label>
+        <input id="email" name="email" type="email" class="field" required maxlength="254" autocomplete="email" />
+        <p class="text-sm text-muted">Only used to tell you when you're in.</p>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="note" class="font-pixel text-lg">How do you know us?</label>
+        <textarea id="note" name="note" class="field min-h-28" required maxlength="1000"
+          placeholder="For example: a friend invited you, or we play together."></textarea>
+      </div>
+
+      <div class="h-captcha" data-sitekey={HCAPTCHA_SITE_KEY} data-theme="dark"></div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="submit-button" type="submit" class="mc-btn mc-btn-grass">Send request</button>
+        <p id="form-status" class="text-muted" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <p class="mt-6 text-sm text-muted">By joining you agree to follow the <a href="/rules">rules</a>.</p>
+  </div>
+</Layout>
+
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script>
+  declare const hcaptcha: { getResponse(): string; reset(): void } | undefined;
+
+  const form = document.getElementById("whitelist-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status")!;
+  const button = document.getElementById("submit-button") as HTMLButtonElement;
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
+    const data = {
+      username: field("username"),
+      server: (form.querySelector('input[name="server"]:checked') as HTMLInputElement)?.value ?? "",
+      email: field("email"),
+      note: field("note"),
+      captcha: typeof hcaptcha === "undefined" ? "" : hcaptcha.getResponse(),
+    };
+
+    if (!data.username || !data.email || !data.note) {
+      status.textContent = "Please fill in all fields.";
+      return;
+    }
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(data.username)) {
+      status.textContent = "Minecraft usernames are 3 to 16 letters, numbers, or underscores.";
+      return;
+    }
+    if (!data.captcha) {
+      status.textContent = "Please complete the captcha.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const res = await fetch("/api/whitelist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      status.textContent = json.message || (res.ok ? "Request sent!" : "Something went wrong.");
+      if (res.ok) form.reset();
+    } catch {
+      status.textContent = "Couldn't send your request. Please try again later.";
+    } finally {
+      button.disabled = false;
+      if (typeof hcaptcha !== "undefined") hcaptcha.reset(); // each captcha token only works once
+    }
+  });
+</script>

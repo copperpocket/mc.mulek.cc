@@ -1,0 +1,63 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import CopyAddress from "@/components/CopyAddress.astro";
+import { servers } from "@/config/servers.js";
+
+export function getStaticPaths() {
+  return servers.map((server) => ({ params: { server: server.slug }, props: { server } }));
+}
+
+const { server } = Astro.props;
+const tagColor = server.color === "water" ? "bg-water" : "bg-grass";
+---
+<Layout title={server.name} description={server.tagline}>
+  <div class="page">
+    <section class="block-panel mb-10 p-6 sm:p-8">
+      <div class="mb-3 flex flex-wrap gap-2">
+        <span class:list={["tag", tagColor]}>{server.mode}</span>
+        <span class="tag bg-gold">{server.edition} {server.version}</span>
+        <span class="tag bg-muted">Whitelist</span>
+      </div>
+      <h1 class="mb-4 text-4xl sm:text-5xl">{server.name}</h1>
+      <p class="mb-6 max-w-3xl text-lg text-muted">{server.summary}</p>
+      <CopyAddress address={server.address} />
+      <p class="mt-4 text-sm text-muted">
+        Not whitelisted yet? <a href="/whitelist">Request a spot</a> first. New to joining servers? Read <a href="/join">how to join</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="expect" class="mb-12">
+      <h2 id="expect" class="mb-6 text-3xl">What to expect</h2>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {server.features.map((f) => (
+          <li class="block-panel p-5">
+            <h3 class="mb-2 text-xl text-gold">{f.title}</h3>
+            <p class="text-muted">{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="commands" class="mb-12">
+      <h2 id="commands" class="mb-6 text-3xl">Handy commands</h2>
+      <div class="block-panel overflow-x-auto p-2 sm:p-4">
+        <table class="w-full text-left">
+          <tbody>
+            {server.commands.map(([cmd, what]) => (
+              <tr class="border-b-2 border-black/40 last:border-0">
+                <td class="whitespace-nowrap px-3 py-2 font-pixel text-gold">{cmd}</td>
+                <td class="px-3 py-2 text-muted">{what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="rules-link">
+      <h2 id="rules-link" class="mb-3 text-3xl">Rules</h2>
+      <p class="text-muted">Both servers share one short set of rules. Please <a href="/rules">read them</a> before you join.</p>
+    </section>
+  </div>
+</Layout>

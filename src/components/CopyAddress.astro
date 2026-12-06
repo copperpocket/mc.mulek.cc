@@ -1,0 +1,22 @@
+---
+// The server address with a copy button. The script is bundled once and handles every instance.
+const { address } = Astro.props;
+---
+<div class="flex flex-wrap items-center gap-2">
+  <code class="address text-lg">{address}</code>
+  <button type="button" class="mc-btn text-sm" data-copy={address} aria-label={`Copy ${address}`}>Copy</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        button.textContent = "Copied!";
+      } catch {
+        button.textContent = "Select it";
+      }
+      setTimeout(() => (button.textContent = "Copy"), 1500);
+    });
+  });
+</script>

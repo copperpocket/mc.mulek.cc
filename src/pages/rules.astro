@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import { rules } from "@/config/servers.js";
+---
+<Layout title="Rules" description="The rules for the mulek.cc Minecraft servers.">
+  <div class="page max-w-3xl">
+    <h1 class="mb-4 text-4xl sm:text-5xl">Rules</h1>
+    <p class="mb-8 text-lg text-muted">These apply on every server. They're simple: be a good neighbor.</p>
+    <ol class="flex flex-col gap-4">
+      {rules.map((rule, i) => (
+        <li class="block-panel flex gap-4 p-5">
+          <span class="font-pixel text-3xl text-grass">{i + 1}</span>
+          <div>
+            <h2 class="mb-1 text-2xl">{rule.title}</h2>
+            <p class="text-muted">{rule.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-8 text-muted">
+      Breaking a rule can mean a warning, a rollback of the damage, or losing your spot on the whitelist, depending on how serious it is.
+    </p>
+  </div>
+</Layout>

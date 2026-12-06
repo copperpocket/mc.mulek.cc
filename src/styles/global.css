@@ -1,0 +1,166 @@
+@import "@fontsource-variable/lexend";
+@import "@fontsource-variable/pixelify-sans";
+@import "tailwindcss";
+
+/* One dark, blocky theme. Colors borrow from grass, dirt, stone, water, and gold. */
+@theme {
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Pixelify Sans Variable", ui-monospace, monospace;
+
+  --color-night: #10131c;
+  --color-night-2: #181c29;
+  --color-stone: #2a2f3d;
+  --color-stone-light: #3b4254;
+  --color-ink: #e9ecf2;
+  --color-muted: #a6adbd;
+  --color-grass: #6fbf3f;
+  --color-grass-dark: #3f7a22;
+  --color-dirt: #8a5a35;
+  --color-dirt-dark: #5c3a21;
+  --color-water: #4f8ff0;
+  --color-water-dark: #2b5bb0;
+  --color-gold: #f8d34a;
+}
+
+/* Base rules sit in a layer so component classes like .mc-btn can override them. */
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    /* faint pixel grid, like a block texture seen from far away */
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-pixel {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.01em;
+  }
+
+  a {
+    color: var(--color-grass);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--color-gold);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Strip of grass on dirt, used under the header and above the footer. */
+  .grass-strip {
+    height: 16px;
+    background:
+      linear-gradient(var(--color-grass) 0 6px, transparent 6px),
+      repeating-linear-gradient(90deg, var(--color-dirt) 0 16px, var(--color-dirt-dark) 16px 24px, var(--color-dirt) 24px 40px);
+    box-shadow: inset 0 6px 0 -3px var(--color-grass-dark);
+  }
+
+  /* Raised stone block: a panel with a hard border and a bevel. */
+  .block-panel {
+    background: var(--color-stone);
+    border: 3px solid #000;
+    box-shadow:
+      inset 3px 3px 0 var(--color-stone-light),
+      inset -3px -3px 0 #1b1f29;
+  }
+
+  /* Blocky button, like the in-game menu buttons. */
+  .mc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    font-family: var(--font-pixel);
+    font-size: 1.05rem;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.45);
+    background: #6b6f7a;
+    border: 3px solid #000;
+    box-shadow:
+      inset 3px 3px 0 #a3a7b1,
+      inset -3px -3px 0 #44474f;
+    cursor: pointer;
+    transition: translate 80ms;
+  }
+  .mc-btn:hover {
+    color: #fff;
+    background: #7a8fc7;
+    box-shadow:
+      inset 3px 3px 0 #b4c3ec,
+      inset -3px -3px 0 #4d5f91;
+  }
+  .mc-btn:active {
+    translate: 0 2px;
+  }
+  .mc-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .mc-btn-grass {
+    background: var(--color-grass-dark);
+    box-shadow:
+      inset 3px 3px 0 var(--color-grass),
+      inset -3px -3px 0 #2a5416;
+  }
+
+  /* The server address, styled like a sign. */
+  .address {
+    font-family: var(--font-pixel);
+    background: #000;
+    color: var(--color-gold);
+    border: 3px solid var(--color-stone-light);
+    padding: 0.35rem 0.75rem;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-pixel);
+    font-size: 0.85rem;
+    padding: 0.1rem 0.5rem;
+    border: 2px solid #000;
+    color: #000;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 2rem 1rem 4rem;
+  }
+  @media (min-width: 640px) {
+    .page {
+      padding: 3rem 1.5rem 5rem;
+    }
+  }
+
+  .field {
+    width: 100%;
+    background: #000;
+    color: var(--color-ink);
+    border: 3px solid var(--color-stone-light);
+    padding: 0.55rem 0.7rem;
+  }
+  .field:focus {
+    border-color: var(--color-gold);
+    outline: none;
+  }
+}

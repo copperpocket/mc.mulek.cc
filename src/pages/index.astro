@@ -1,0 +1,43 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import ServerCard from "@/components/ServerCard.astro";
+import { servers, VERSION } from "@/config/servers.js";
+
+const steps = [
+  { n: 1, title: "Request a spot", text: "Both servers use a whitelist. Send us your Minecraft username and we'll add you.", href: "/whitelist", cta: "Request whitelist" },
+  { n: 2, title: "Pick the right version", text: `Both servers run Minecraft Java ${VERSION}. Make sure your launcher is set to it before you join.`, href: "/join#version", cta: "Version help" },
+  { n: 3, title: "Add the server", text: "In Multiplayer, add a server with the address below and hit Join.", href: "/join#connect", cta: "Connect guide" },
+];
+---
+<Layout>
+  <div class="page">
+    <section class="mb-12 text-center">
+      <h1 class="mb-4 text-4xl text-gold sm:text-6xl">Minecraft at mulek.cc</h1>
+      <p class="mx-auto max-w-2xl text-lg text-muted">
+        Two small, friendly Java servers for friends and family: a survival world and a creative world. Here's how to join and what to expect.
+      </p>
+    </section>
+
+    <section aria-labelledby="servers" class="mb-14">
+      <h2 id="servers" class="sr-only">Servers</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        {servers.map((server) => <ServerCard server={server} />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="start">
+      <h2 id="start" class="mb-6 text-3xl">Getting started</h2>
+      <ol class="grid gap-6 md:grid-cols-3">
+        {steps.map((step) => (
+          <li class="block-panel flex flex-col gap-3 p-5">
+            <span class="font-pixel text-4xl text-grass">{step.n}</span>
+            <h3 class="text-2xl">{step.title}</h3>
+            <p class="text-muted">{step.text}</p>
+            <a href={step.href} class="mt-auto">{step.cta} →</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Layout>

@@ -1,0 +1,17 @@
+---
+import CopyAddress from "@/components/CopyAddress.astro";
+const { server } = Astro.props;
+const tagColor = server.color === "water" ? "bg-water" : "bg-grass";
+---
+<article class="block-panel flex flex-col gap-4 p-5 sm:p-6">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class:list={["tag", tagColor]}>{server.mode}</span>
+    <span class="tag bg-gold">{server.edition} {server.version}</span>
+  </div>
+  <h2 class="text-3xl">{server.name}</h2>
+  <p class="text-muted">{server.tagline}</p>
+  <CopyAddress address={server.address} />
+  <div class="mt-auto pt-2">
+    <a href={`/${server.slug}`} class="mc-btn">About {server.name}</a>
+  </div>
+</article>

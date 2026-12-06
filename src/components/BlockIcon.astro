@@ -1,0 +1,14 @@
+---
+// Small grass block, drawn with rects so it stays crisp at any size.
+const { size = 28 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <rect width="16" height="16" fill="#8a5a35" />
+  <rect width="16" height="5" fill="#6fbf3f" />
+  <rect x="2" y="5" width="2" height="2" fill="#6fbf3f" />
+  <rect x="7" y="5" width="2" height="3" fill="#6fbf3f" />
+  <rect x="12" y="5" width="2" height="2" fill="#6fbf3f" />
+  <rect x="4" y="10" width="2" height="2" fill="#5c3a21" />
+  <rect x="10" y="12" width="2" height="2" fill="#5c3a21" />
+  <rect x="12" y="8" width="2" height="2" fill="#5c3a21" />
+</svg>

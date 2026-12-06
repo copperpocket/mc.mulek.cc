@@ -1,0 +1,95 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import CopyAddress from "@/components/CopyAddress.astro";
+import { servers, VERSION } from "@/config/servers.js";
+---
+<Layout title="How to join" description="Step by step: get whitelisted, pick the right Minecraft version, and connect.">
+  <div class="page max-w-3xl">
+    <h1 class="mb-4 text-4xl sm:text-5xl">How to join</h1>
+    <p class="mb-10 text-lg text-muted">Four steps, about five minutes. You only need to do the first two once.</p>
+
+    <section id="need" class="mb-10 scroll-mt-6">
+      <h2 class="mb-3 text-3xl"><span class="text-grass">1.</span> Get Minecraft: Java Edition</h2>
+      <div class="flex flex-col gap-3 text-muted">
+        <p>
+          Our servers run <strong class="text-ink">Java Edition</strong>, the version for Windows, Mac, and Linux. If you play on a phone,
+          tablet, or console, that's Bedrock Edition, which can't join these servers.
+        </p>
+        <p>
+          Java Edition comes with a Microsoft account from <a href="https://www.minecraft.net/" rel="noopener">minecraft.net</a>.
+          Log in to the Minecraft Launcher once so you know your exact username; you'll need it in the next step.
+        </p>
+      </div>
+    </section>
+
+    <section id="whitelist" class="mb-10 scroll-mt-6">
+      <h2 class="mb-3 text-3xl"><span class="text-grass">2.</span> Get on the whitelist</h2>
+      <div class="flex flex-col gap-3 text-muted">
+        <p>
+          Only whitelisted players can join. Fill in the <a href="/whitelist">whitelist request</a> with your Minecraft username and which
+          server you'd like. We'll add you and email you when you're in, usually within a day or two.
+        </p>
+      </div>
+    </section>
+
+    <section id="version" class="mb-10 scroll-mt-6">
+      <h2 class="mb-3 text-3xl"><span class="text-grass">3.</span> Pick the right version</h2>
+      <div class="flex flex-col gap-3 text-muted">
+        <p>
+          Both servers run <strong class="text-ink">Java {VERSION}</strong>, and your game has to match it. We update to each new release
+          once the server's plugins support it, which can take a little while.
+        </p>
+        <p>
+          Usually the launcher's default <strong class="text-ink">Latest release</strong> is the right one. If Minecraft has just put out a
+          newer version and we haven't caught up yet, make an installation for {VERSION}:
+        </p>
+        <ol class="ml-5 flex list-decimal flex-col gap-1">
+          <li>Open the Minecraft Launcher and go to <strong class="text-ink">Installations</strong>.</li>
+          <li>Click <strong class="text-ink">New installation</strong>.</li>
+          <li>Under <strong class="text-ink">Version</strong>, choose <strong class="text-ink">release {VERSION}</strong>, give it a name, and click <strong class="text-ink">Create</strong>.</li>
+          <li>Back on <strong class="text-ink">Play</strong>, pick that installation from the menu next to the Play button.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="connect" class="mb-10 scroll-mt-6">
+      <h2 class="mb-3 text-3xl"><span class="text-grass">4.</span> Connect</h2>
+      <div class="flex flex-col gap-3 text-muted">
+        <ol class="ml-5 flex list-decimal flex-col gap-1">
+          <li>Start the game and click <strong class="text-ink">Multiplayer</strong>.</li>
+          <li>Click <strong class="text-ink">Add Server</strong>.</li>
+          <li>Type any name you like, and paste the server address below.</li>
+          <li>Click <strong class="text-ink">Done</strong>, select the server, and click <strong class="text-ink">Join Server</strong>.</li>
+        </ol>
+        <div class="flex flex-col gap-4 pt-2">
+          {servers.map((s) => (
+            <div class="block-panel flex flex-col gap-2 p-4">
+              <p class="font-pixel text-xl text-ink">{s.name}</p>
+              <CopyAddress address={s.address} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="trouble" class="scroll-mt-6">
+      <h2 class="mb-4 text-3xl">Trouble connecting?</h2>
+      <dl class="flex flex-col gap-4">
+        <div class="block-panel p-4">
+          <dt class="mb-1 font-pixel text-lg text-gold">"You are not whitelisted on this server"</dt>
+          <dd class="text-muted">We haven't added you yet, or the username doesn't match. Check that you requested a spot with your exact username.</dd>
+        </div>
+        <div class="block-panel p-4">
+          <dt class="mb-1 font-pixel text-lg text-gold">"Outdated client" or "Outdated server"</dt>
+          <dd class="text-muted">Your game version doesn't match the server. Go back to <a href="#version">step 3</a> and pick the right one.</dd>
+        </div>
+        <div class="block-panel p-4">
+          <dt class="mb-1 font-pixel text-lg text-gold">"Can't connect to server" or it times out</dt>
+          <dd class="text-muted">Double-check the address, including anything after a colon. The servers also restart briefly once a week, so try again in a few minutes.</dd>
+        </div>
+      </dl>
+      <p class="mt-6 text-muted">Still stuck? Send a message through the <a href="https://mulek.cc/contact">contact form</a>.</p>
+    </section>
+  </div>
+</Layout>

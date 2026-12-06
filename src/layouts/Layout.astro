@@ -1,0 +1,73 @@
+---
+import "@/styles/global.css";
+import BlockIcon from "@/components/BlockIcon.astro";
+
+const { title, description = "How to join the mulek.cc Minecraft servers, and what to expect once you're in.", noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · mc.mulek.cc` : "mc.mulek.cc · Minecraft servers";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const nav = [
+  { href: "/", label: "Servers" },
+  { href: "/join", label: "How to join" },
+  { href: "/rules", label: "Rules" },
+  { href: "/whitelist", label: "Whitelist" },
+];
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#10131c" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body class="flex flex-col">
+    <header class="bg-night-2">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6">
+        <a href="/" class="flex items-center gap-2 text-ink no-underline hover:text-gold">
+          <BlockIcon />
+          <span class="font-pixel text-xl">mc.mulek.cc</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1 font-pixel text-lg">
+            {nav.map(({ href, label }) => (
+              <li>
+                <a
+                  href={href}
+                  class:list={["no-underline hover:text-gold", current === href ? "text-gold" : "text-ink"]}
+                  aria-current={current === href ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div class="grass-strip"></div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-auto">
+      <div class="grass-strip"></div>
+      <div class="bg-dirt-dark">
+        <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 py-5 text-sm text-ink/85 sm:px-6">
+          <p>Run by <a href="https://mulek.cc" class="text-gold hover:text-ink">mulek.cc</a>. Questions? Use the <a href="https://mulek.cc/contact" class="text-gold hover:text-ink">contact form</a>.</p>
+          <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
