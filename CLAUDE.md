@@ -9,3 +9,11 @@ Site for the mulek.cc Minecraft servers (Featherlands survival, Quackshire creat
 - Styling: Tailwind v4 with tokens in `src/styles/global.css` (`@theme`). Element defaults are in `@layer base` so the component classes (`.mc-btn`, `.block-panel`, `.grass-strip`, `.address`, `.tag`, `.field`, `.page`) can override them. Dark only. Fonts are bundled via Fontsource (Pixelify Sans for headings, Lexend for body); no third-party font requests.
 - Original look only: blocky and Minecraft-inspired, but no Mojang textures, logos, or the Minecraft font. Keep the "Not an official Minecraft product" line in the footer.
 - Copy style: plain and friendly, Oxford comma, players are the audience.
+
+## Deployment
+
+- **Pushing to `master` deploys.** Dokploy (project `minecraft`, app `mc-mulek-cc`) builds with Nixpacks on every push, same setup as mulek.cc. There is no `dev` branch yet.
+- Nixpacks gives Node 22.11. `package.json` pins `unifont` 0.7.4 under `resolutions` because 0.7.5 pulls in undici 8, which refuses Node older than 22.19 and fails `yarn install --frozen-lockfile`. Check the build log after dependency bumps.
+- DNS: `mc.mulek.cc` is a CNAME to `proxy.mulek.cc` (the VPS, for the website). Minecraft clients follow the SRV record `_minecraft._tcp.mc.mulek.cc` instead, which points at `gw.mulek.cc:25565` (home). Home is behind CGNAT until the ISP's static IP arrives, so that path doesn't work from outside yet (see ROADMAP.md).
+- If a Dokploy domain is added before its DNS points at the VPS, Traefik's single Let's Encrypt attempt fails and is never retried (the site serves `TRAEFIK DEFAULT CERT`). Delete and re-add the domain in the app's Domains tab; the certificate arrives within seconds. Redeploying doesn't help.
+- Env vars are copied from the mulek.cc app (hCaptcha key accepts mc.mulek.cc; whitelist emails go to info@mulek.cc). Tested end to end 2026-12-06.
