@@ -12,6 +12,7 @@
 - [ ] Link the site from mulek.cc (the Quackshire write-up's intro, and maybe the Featherlands one)
 
 ## Upkeep
+- [x] Same workflow as mulek.cc: work on `dev`, release to `main` through a PR from `.github/pull_request_template.md` (December 2026); the branch was renamed from `master`
 - [ ] Drop the `unifont` 0.7.4 pin in `package.json` `resolutions` once the Dokploy build gets Node 22.19 or newer (Nixpacks gives 22.11; unifont 0.7.5 pulls in undici 8, which refuses older Node)
 
 ## Next

@@ -12,7 +12,8 @@ Site for the mulek.cc Minecraft servers (Featherlands survival, Quackshire creat
 
 ## Deployment
 
-- **Pushing to `master` deploys.** Dokploy (project `minecraft`, app `mc-mulek-cc`) builds with Nixpacks on every push, same setup as mulek.cc. There is no `dev` branch yet.
+- **Pushing to `main` deploys.** Dokploy (project `minecraft`, app `mc-mulek-cc`) builds with Nixpacks on every push to `main`, same setup as mulek.cc. The branch was `master` until December 2026.
+- **Work on `dev`; only `main` deploys.** Day-to-day work happens on `dev`. When a round of changes is ready, it goes to `main` through a PR from `dev`, and merging that PR is what deploys. PRs use `.github/pull_request_template.md`: a plain-English title naming the biggest changes, then what's in the release, the commit list, and an after-deploy checklist. Merge with "Create a merge commit". All three sites (`mulek.cc`, `mc.mulek.cc`, `wow.mulek.cc`) work this way.
 - Nixpacks gives Node 22.11. `package.json` pins `unifont` 0.7.4 under `resolutions` because 0.7.5 pulls in undici 8, which refuses Node older than 22.19 and fails `yarn install --frozen-lockfile`. Check the build log after dependency bumps.
 - DNS: `mc.mulek.cc` is a CNAME to `proxy.mulek.cc` (the VPS, for the website). Minecraft clients follow the SRV record `_minecraft._tcp.mc.mulek.cc` instead, which points at `gw.mulek.cc:25565` (home). Home is behind CGNAT until the ISP's static IP arrives, so that path doesn't work from outside yet (see ROADMAP.md).
 - If a Dokploy domain is added before its DNS points at the VPS, Traefik's single Let's Encrypt attempt fails and is never retried (the site serves `TRAEFIK DEFAULT CERT`). Delete and re-add the domain in the app's Domains tab; the certificate arrives within seconds. Redeploying doesn't help.
